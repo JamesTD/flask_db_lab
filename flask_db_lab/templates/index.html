@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}A Timeline of Human History{% endblock %}
+
+{% block content %}
+  <h1>A Timeline of Human History</h1>
+  <p class="sub">From the first <i>Homo sapiens</i> to the digital age. Early dates are approximate.</p>
+
+  <form method="get" action="{{ url_for('home') }}">
+    <label for="q">Search events</label>
+    <input id="q" name="q" value="{{ query }}">
+    <button type="submit">Search</button>
+    <a href="{{ url_for('home') }}">Clear</a>
+  </form>
+
+  <ol>
+    {% for event in events %}
+      <li><span class="when">{{ event.when }}</span><span class="what">{{ event.what }}</span></li>
+    {% else %}
+      <li>No events found.</li>
+    {% endfor %}
+  </ol>
+
+  <a href="{{ url_for('new_event') }}">Add an event</a>
+
+  <footer>Dates are simplified. Real history is messier and far more interesting.</footer>
+{% endblock %}

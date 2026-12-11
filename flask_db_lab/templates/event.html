@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}{{ event.when }} | A Timeline of Human History{% endblock %}
+
+{% block content %}
+  <h1>{{ event.when }}</h1>
+  <p>{{ event.what }}</p>
+  <a href="{{ url_for('home') }}">Back to timeline</a>
+{% endblock %}
